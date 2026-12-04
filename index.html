@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f2028">
+<meta name="description" content="Lịch Việt – Hoàng: lịch âm dương, ngày lễ, Can Chi và sự kiện cá nhân.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Lịch Việt – Hoàng</title>
+<style>
+:root{--red:#8f2028;--red2:#a62a32;--gold:#b9954c;--cream:#f8f4ea;--ink:#292522;--muted:#77716a;--line:#e9e1d4;--card:#fffefa;--bg:#f3efe7;--shadow:0 8px 24px #3927160d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:14px 15px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 15px}.brand small{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--red)}.brand h1{font:700 32px Georgia,serif;margin:2px 0 0}.actions{display:flex;gap:8px}.iconbtn{width:42px;height:42px;border:1px solid #d8c9aa;border-radius:50%;background:var(--card);color:var(--red);font-size:18px}
+.card{background:var(--card);border:1px solid #eee7dc;border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}.today{display:flex;align-items:center;gap:12px}.today .date{flex:1}.muted{color:var(--muted)}.today strong{font-size:17px}.today .lunar{color:var(--red);font-weight:650;margin-top:5px}.dayseal{width:74px;height:74px;border:1px solid var(--gold);border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--red);background:#fbf4e9}.dayseal b{font:700 30px Georgia}.dayseal small{font-size:8px;font-weight:800;letter-spacing:1px}
+.monthhead{display:flex;align-items:center;justify-content:space-between;color:var(--red);font-weight:700}.monthhead button{border:0;background:transparent;color:var(--red);font-size:22px;width:38px;height:38px}.monthtitle{color:var(--ink);font-size:17px}.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.week{margin:9px 0 5px}.week div{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:5px 0}.cell{min-height:53px;border:0;border-radius:11px;background:transparent;padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink)}.cell .solar{font-size:15px;font-weight:600}.cell .lunar{font-size:9px;color:var(--muted)}.cell.other{opacity:.34}.cell.selected{background:var(--red);color:white}.cell.selected .lunar{color:#f5dfdc}.cell.today:not(.selected){outline:1.5px solid var(--gold)}.dots{height:5px;display:flex;gap:3px}.dot{width:4px;height:4px;border-radius:50%;background:var(--gold)}.dot.holiday{background:var(--red)}
+.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sectiontitle h2{font-size:16px;margin:0}.pill{font-size:11px;background:#f6eee1;color:var(--red);padding:5px 9px;border-radius:20px}.detaildate{font:700 24px Georgia;color:var(--red)}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.detailitem{background:#f8f4ed;padding:10px;border-radius:12px}.detailitem small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.detailitem b{font-size:14px}.observance{margin-top:10px;color:var(--red);font-size:13px;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px;background:white;color:var(--ink)}.field.small{width:auto;min-width:70px}.btn{border:0;border-radius:12px;background:var(--red);color:white;padding:11px 15px;font-weight:650}.btn.secondary{background:#f3eadb;color:var(--red)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--red)}.tabs{display:flex;gap:6px;overflow:auto;margin:0 0 10px}.tab{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--muted);padding:8px 11px;border-radius:20px;font-size:12px}.tab.active{background:var(--red);border-color:var(--red);color:white}
+.event{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.event:first-child{border-top:0}.eventmain{flex:1;min-width:0}.eventmain b{display:block;overflow-wrap:anywhere}.eventmain small{color:var(--muted)}.del{border:0;background:#f8e9e8;color:var(--red);border-radius:9px;padding:7px 9px}.empty{color:var(--muted);font-size:13px;padding:8px 0}.note{font-size:11px;color:var(--muted);line-height:1.5}.installhint{display:none;background:#fff5df;border:1px solid #e8d6ae;border-radius:13px;padding:12px;font-size:13px;line-height:1.5;margin:12px 0}.installhint.show{display:block}.foot{text-align:center;font-size:11px;color:var(--muted);padding:18px 10px}
+label{font-size:12px;color:var(--muted);display:block;margin:8px 0 5px}.hidden{display:none!important}
+@media(min-width:600px){.grid{gap:7px}.cell{min-height:66px}.app{padding-top:22px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+ <div class="brand"><small>✦ LỊCH VIỆT</small><h1>Hoàng</h1></div>
+ <div class="actions"><button class="iconbtn" id="goToday" aria-label="Hôm nay">⌂</button><button class="iconbtn" id="installBtn" aria-label="Cài đặt">＋</button></div>
+</header>
+<div id="installHint" class="installhint">Để cài lên màn hình chính iPhone: nhấn nút <b>Chia sẻ</b> trong Safari → chọn <b>Thêm vào MH chính</b> → nhấn <b>Thêm</b>. Không cần App Store.</div>
+<section class="card today">
+ <div class="date"><div class="muted" id="todayWeek"></div><strong id="todaySolar"></strong><div class="lunar" id="todayLunar"></div></div>
+ <div class="dayseal"><b id="todayNum"></b><small>HÔM NAY</small></div>
+</section>
+<section class="card">
+ <div class="monthhead"><button id="prevMonth">‹</button><div class="monthtitle" id="monthTitle"></div><button id="nextMonth">›</button></div>
+ <div class="week"><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div></div>
+ <div class="grid" id="calendarGrid"></div>
+ <div class="note" style="margin-top:9px">● Ngày lễ, ngày kỷ niệm &nbsp; <span style="color:var(--gold)">●</span> Sự kiện riêng</div>
+</section>
+<section class="card" id="selectedCard">
+ <div class="sectiontitle"><h2>Thông tin ngày được chọn</h2><span class="pill" id="weekday"></span></div>
+ <div class="detaildate" id="selectedSolar"></div><div class="lunar" id="selectedLunar" style="margin-top:5px"></div>
+ <div class="detailgrid">
+  <div class="detailitem"><small>Can Chi ngày</small><b id="dayCanChi"></b></div>
+  <div class="detailitem"><small>Can Chi năm</small><b id="yearCanChi"></b></div>
+  <div class="detailitem"><small>Con giáp</small><b id="zodiac"></b></div>
+  <div class="detailitem"><small>Tiết khí (ước tính)</small><b id="solarTerm"></b></div>
+ </div>
+ <div class="observance" id="observances"></div>
+ <div style="margin-top:10px"><small class="muted">Giờ Hoàng đạo (theo lịch dân gian)</small><div id="goodHours" style="font-size:13px;margin-top:4px;line-height:1.6"></div></div>
+</section>
+<section class="card">
+ <div class="sectiontitle"><h2>Chuyển đổi Âm – Dương</h2></div>
+ <div class="tabs"><button class="tab active" data-mode="solar">Dương → Âm</button><button class="tab" data-mode="lunar">Âm → Dương</button></div>
+ <div id="solarForm"><label>Ngày dương lịch</label><input class="field" type="date" id="solarInput"></div>
+ <div id="lunarForm" class="hidden">
+  <div class="row"><div style="flex:1"><label>Ngày âm</label><input class="field" id="lDay" type="number" min="1" max="30" value="1"></div><div style="flex:1"><label>Tháng âm</label><input class="field" id="lMonth" type="number" min="1" max="12" value="1"></div><div style="flex:1"><label>Năm âm</label><input class="field" id="lYear" type="number" min="1900" max="2100" value="2026"></div></div>
+  <label><input type="checkbox" id="lLeap"> Tháng nhuận</label>
+ </div>
+ <button class="btn" id="convertBtn" style="margin-top:10px">Chuyển đổi</button>
+ <div id="conversionResult" class="observance"></div>
+</section>
+<section class="card">
+ <div class="sectiontitle"><h2>Sự kiện cá nhân</h2><span class="pill" id="eventCount">0 sự kiện</span></div>
+ <label>Tên sự kiện</label><input class="field" id="eventTitle" maxlength="100" placeholder="Ví dụ: Sinh nhật, họp lớp...">
+ <div class="row"><div style="flex:1"><label>Ngày</label><input class="field" id="eventDate" type="date"></div><div style="flex:1"><label>Danh mục</label><select class="field" id="eventCategory"><option>Cá nhân</option><option>Gia đình</option><option>Công việc</option><option>Sức khỏe</option><option>Khác</option></select></div></div>
+ <label><input type="checkbox" id="eventRepeat"> Lặp lại hằng năm (dương lịch)</label>
+ <button class="btn" id="addEvent" style="margin-top:8px">＋ Thêm sự kiện</button>
+ <div style="margin-top:14px"><input class="field" id="eventSearch" placeholder="Tìm sự kiện..."></div>
+ <div id="eventList" style="margin-top:8px"></div>
+ <div class="row" style="margin-top:12px"><button class="btn secondary" id="exportData">Xuất bản sao lưu</button><button class="btn ghost" id="importData">Khôi phục</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+ <p class="note">Sự kiện được lưu trong bộ nhớ của trình duyệt trên thiết bị này. Hãy xuất bản sao lưu định kỳ để tránh mất dữ liệu khi xóa dữ liệu Safari.</p>
+</section>
+<section class="card">
+ <div class="sectiontitle"><h2>Thiết lập</h2></div>
+ <label><input type="checkbox" id="showLunar" checked> Hiển thị ngày âm trong ô lịch</label>
+ <label>Giao diện</label><select class="field" id="theme"><option value="light">Sáng</option><option value="system">Theo thiết bị</option></select>
+ <p class="note">Lịch âm sử dụng thuật toán thiên văn Hồ Ngọc Đức, múi giờ UTC+7. Tiết khí hiển thị theo ngày gần đúng; giờ Hoàng đạo là quy ước dân gian. Nên đối chiếu lịch chính thống khi dùng cho nghi lễ quan trọng.</p>
+</section>
+<footer class="foot">LỊCH VIỆT – HOÀNG · Phiên bản PWA 1.0<br>Hoạt động ngoại tuyến sau lần mở đầu tiên.</footer>
+</main>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+document.getElementById('installBtn').addEventListener('click',async()=>{
+ const hint=document.getElementById('installHint');hint.classList.toggle('show');
+ if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null;}
+});
+</script>
+</body></html>
